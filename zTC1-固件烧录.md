@@ -3,7 +3,7 @@
 
 ### 软件准备
 
-烧录前,你需要下载好固件:即本项目release出来的bin文件
+烧录前,你需要下载好固件:见[Release](https://github.com/a2633063/zTC1/releases)
 
 需要下载并安装软件FlashPlus [点这里下载](https://github.com/a2633063/zTC1/blob/master/README/FlashPlus_v1.0.10.msi.zip)
 
