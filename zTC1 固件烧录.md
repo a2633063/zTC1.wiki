@@ -1,5 +1,3 @@
-# zTC1 固件烧录
-
 
 ## 烧录前的准备
 
@@ -13,7 +11,7 @@
 
 不能直接使用在线升级的方式.需要使用烧录器对TC1烧录固件,所以需要购买一个烧录器,一般为支持swd的jlink,长这样:(避免广告,我就不放链接了,一般淘宝上支持swd的jlink应该都可以,购买时卖家应该会提供驱动,在电脑上安装即可,win10可能可以自动安装驱动).图中右下角为一个jtag转swd的转接板,如果没有这个转板就需要根据下图将swdio swck两根线及gnd引出.
 
-![jlink](jlink.jpg)![swd](swd.jpg)
+![jlink](image/jlink.jpg)![swd](image/swd.jpg)
 
 > 图片来自网络,侵删
 
@@ -25,7 +23,7 @@
 
 拆开后的样子:(右上角红框内就是后面烧录FW需要处理的位置了)
 
-![图片来着公众号:diydaily,已获授权使用](拆机.jpg)
+![图片来着公众号:diydaily,已获授权使用](image/拆机.jpg)
 
 
 
@@ -35,7 +33,7 @@
 
 如图,总共8个触点,分别为2个GND 2个3v3,clk,dio,tx,rx
 
-![tc1_swd](tc1_swd.jpg)
+![tc1_swd](image/tc1_swd.jpg)
 
 我们需要使用的为dio,clk,gnd,3v3.
 
@@ -59,7 +57,7 @@
 
 整个过程需要点选的按钮截图如下:
 
-![FlashPlus](FlashPlus.png)
+![FlashPlus](image/FlashPlus.png)
 
 
 
