@@ -1,19 +1,30 @@
 
+
+
+
 ## 烧录前的准备
 
 ### 软件准备
 
-烧录前,你需要下载好固件:见[Release](https://github.com/a2633063/zTC1/releases)
+烧录前,你需要下载好固件:见[Release](https://github.com/a2633063/zTC1/releases)，下载后文件应为bin格式
 
 需要下载并安装软件FlashPlus [点这里下载](https://github.com/a2633063/zTC1/blob/master/README/FlashPlus_v1.0.10.msi.zip)
 
 ### 硬件准备
 
-不能直接使用在线升级的方式.需要使用烧录器对TC1烧录固件,所以需要购买一个烧录器,一般为支持swd的jlink,长这样:(避免广告,我就不放链接了,一般淘宝上支持swd的jlink应该都可以,购买时卖家应该会提供驱动,在电脑上安装即可,win10可能可以自动安装驱动).图中右下角为一个jtag转swd的转接板,如果没有这个转板就需要根据下图将swdio swck两根线及gnd引出.
+不能直接使用在线升级的方式,需要使用烧录器对TC1烧录固件.
 
-![jlink](image/jlink.jpg)![swd](image/swd.jpg)
+需要使用swd烧录器进行烧录.通常来说现在的jlink都支持swd.可以直接在淘宝搜索swd,看到说支持stm32,应该都可以.下图为一个常用的jlink,就支持swd.
+
+(避免广告,我就不放链接了,一般淘宝上支持swd的jlink应该都可以,购买时卖家应该会提供驱动,在电脑上安装即可,win10可能可以自动安装驱动).图中右下角为一个jtag转swd的转接板.如果你有类似的转接板,板上会清晰的标出我们后面需要用的swdio和swclk和gnd三根线.如果没有看下图:
+
+![jlink](image/jlink.jpg)![swd](image/swd.png)
 
 > 图片来自网络,侵删
+
+jlink为20pin的接口,如上图.蓝色框为jlink接口上的缺口,用来确认方向,红色框出的即为我们需要用的swdio和swclk,gnd随意选择一个即可.
+
+
 
 #### TC1拆机与接线烧录
 
@@ -37,7 +48,19 @@
 
 我们需要使用的为dio,clk,gnd,3v3.
 
-**gnd与jlink的gnd相连,dio与jlink的swdio相连,clk与jlink的swclk相连**,jlnk上可能没有3.3V的电源,可以直接将tc1接220V供电(注意:接220V电时不要触摸电路板,上面是有走220V电的,担心触点),或是将jlink的5V接到上图中的5v标志位置.检查下接线,没有问题就可以准备烧录了.
+**gnd与jlink的gnd相连,dio与jlink的swdio相连,clk与jlink的swclk相连**,除此之外.烧录时还需要为排插供电,使用以下3种方法中的**其中一种**即可,不要同时用多个连接防止损坏TC1的电路板.
+
+1. 使用jlink上的3.3v接TC1上的3.3v触电
+2. 使用jlink上的5v接TC1上的触点
+3. 使用排插自带的220V电源.注意:由于电路板上有裸露的220v走线,所以用此方法请务必注意不要接触到电路板,防止触电!
+
+> 如果你无法确认你手上的jlink的vcc是多少v,请不要随意尝试,接错电压可能会损坏TC1的电路板
+>
+> 以上3种方法任选其一即可,并不要同时连接多个,可能会损坏TC1电路板
+
+
+
+连接完成后,检查下接线,确认没有接触不良或短路的问题就可以准备烧录了.
 
 
 
@@ -51,14 +74,14 @@
 
 
 
-安装打开:
+打开安装好的FlashPlus 软件,对照截图,操作步骤如下:
 
 1. 选择Chip :88MW30X
 2. 选择Interface:JLINK
-3. 现在Flash为External Flash,选择QSPI,选择Otehr
+3. 选择Flash为External Flash,选择QSPI,选择Otehr
 4. 单击PROGRAM按钮
 5. Step1:Flash Address中地址输入0
-6. Step2:Erase Mode中现在Erase all flash
+6. Step2:Erase Mode中选择Erase all flash
 7. Step3: Options中,建议勾选Verify after programming
 8. 单击Browse,选择之前下载好的bin文件
 9. 点击start开始下载,直到有成功的提示,则烧录完成
@@ -71,7 +94,7 @@
 
 ### 烧录完成
 
-烧录完成后,重新上电.确认没有问题装会壳内即可使用.
+烧录完成后,重新上电.确认没有问题装回壳内即可使用.
 
 接下来就可以[开始使用](https://github.com/a2633063/zTC1/wiki/开始使用).
 
