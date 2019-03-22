@@ -66,11 +66,11 @@ TC1使用的主控为EMW3031,基于MiCO(MCU based Internet Connectivity Operatin
 
 
 
-## 通讯协议
+## 通信协议
 
 >  如果你不是开发人员,请忽略此项
 
-见[通讯协议](https://github.com/a2633063/zTC1/wiki/通讯协议)
+见[通信协议](https://github.com/a2633063/zTC1/wiki/通信协议)
 
 
 
