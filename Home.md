@@ -22,7 +22,7 @@ Welcome to the zTC1 wiki!
 
 你需要安装对应android app 见项目[SmartControl_Android_MQTT](https://github.com/a2633063/SmartControl_Android_MQTT)
 
->  本人不做ios,所以没有ios开发的计划,如果有人有兴趣做ios的开发,欢迎根据通信协议开发ios端.
+>  本人不做ios,所以没有ios开发的计划,如果有人有兴趣做ios的开发,欢迎根据[通信协议](https://github.com/a2633063/zTC1/wiki/通信协议)开发ios端.
 
 
 
