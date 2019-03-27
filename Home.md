@@ -18,9 +18,9 @@ Welcome to the zTC1 wiki!
 
 ## 使用步骤及方法:
 
-你需要将此项目的release固件烧录到TC1中(一般人称此步骤为刷机),见[zTC1 固件烧录](https://github.com/a2633063/zTC1/wiki/zTC1-固件烧录)
+你需要将此项目的release固件烧录到TC1中(一般人称此步骤为刷机),见[zTC1 固件烧录](https://github.com/a2633063/zTC1/wiki/zTC1-固件烧录)  [固件下载点这里](https://github.com/a2633063/zTC1/releases)
 
-你需要安装对应android app 见项目[SmartControl_Android_MQTT](https://github.com/a2633063/SmartControl_Android_MQTT)
+你需要安装对应android app 见项目[SmartControl_Android_MQTT](https://github.com/a2633063/SmartControl_Android_MQTT)    [点这里下载apk](https://github.com/a2633063/SmartControl_Android_MQTT/releases)
 
 >  本人不做ios,所以没有ios开发的计划,如果有人有兴趣做ios的开发,欢迎根据[通信协议](https://github.com/a2633063/zTC1/wiki/通信协议)开发ios端.
 
@@ -43,8 +43,8 @@ Welcome to the zTC1 wiki!
 - [x] MQTT客户端连接服务器(无MQTT时使用UDP通信,如果你会内网穿透,就可能实现远程控制功能)
 - [x] app控制每个接口独立开关
 - [x] app配置每个接口拥有独立的5组定时开关
-- [ ] ota在线升级(暂时未做)
-- [ ] app实时显示功率(暂时未测量功率模块的电路.暂时未实现此功能)
+- [x] ota在线升级(使用码云releas服务器)
+- [ ] app实时显示功率(出现的问题,如果可以解决就做~)
 - [ ] ~~根据功率自动开关~~(可能不会做这个功能)
 
 
