@@ -1,4 +1,4 @@
-zTC1支持接入homeassistant(一下简称为ha).
+zTC1支持接入home assistant(一下简称为ha).
 
 ## zTC1设置
 
@@ -6,7 +6,7 @@ zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 
 
-## homeassistant设置
+## home assistant设置
 
 ### homeassistant的MQTT自动发现
 
@@ -25,9 +25,11 @@ mqtt:
 
 
 
-### homeassistant手动配置
+### home assistant手动配置
 
 如果你不想使用ha的MQTT自动发现功能.可以手动添加实体:(以下内容中,`MAC`为设备的mac地址小写,如`123456789abc`)
+
+>  注意:如果接入多个zTC1,请保证以下 `name`字段唯一性
 
 ```
 switch:
