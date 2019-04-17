@@ -45,7 +45,7 @@ switch:
     command_topic: 'device/ztc1/set'
     payload_on: '{"mac":"MAC","plug_1":{"on":1}}'
     payload_off: '{"mac":"MAC","plug_1":{"on":0}}'
-   - platform: mqtt
+  - platform: mqtt
     name: 'tc1_3'
     state_topic: 'homeassistant/switch/MAC/plug_2/state'
     command_topic: 'device/ztc1/set'
