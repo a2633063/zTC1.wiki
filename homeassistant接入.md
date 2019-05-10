@@ -12,6 +12,8 @@ zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 zTC1支持ha的MQTT自动发现功能.需要将ha的mqtt自动发现功能打开.
 
+> 注意:受hass的功能限制,自动发现容易导致friendly_name异常(不显示设置的插口自定义名称),所以建议使用手动配置的方法接入hass
+
 需要将ha是配置文件中,mqtt字段下加入配置:
 
 ```
