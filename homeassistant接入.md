@@ -77,7 +77,7 @@ sensor:
     name: 'tc1_power'
     state_topic: 'homeassistant/sensor/MAC/power/state'
     unit_of_measurement: 'W'
-	icon: 'mdi:gauge'
+    icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
 
 homeassistant:
