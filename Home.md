@@ -46,26 +46,7 @@ Welcome to the zTC1 wiki!
 - [x] app实时显示功率
 - [ ] ~~根据功率自动开关~~(可能不会做这个功能)
 
-### BUG
 
-不定时重启断电!!! 为防止商用,此bug在公开版本不修复
-
-
-
-
-
-## 代码编译
-
-> 如果你不是开发人员,请忽略此项
-
-TC1使用的主控为EMW3031,基于MiCO(MCU based Internet Connectivity Operating System)开发.[MiCO简介点这里](http://developer.mxchip.com/handbooks/101)
-
-需要按照官方说明才能保证此项目能够编译成功:
-
-1. 安装[MiCO Cube编译工具](http://developer.mxchip.com/handbooks/102)
-2. 配置[MICoder IDE环境](http://developer.mxchip.com/handbooks/105)
-3. 配置[Jlink下载工具](http://developer.mxchip.com/handbooks/103)
-4. check out 此项目,按照[从一个现有的 Git 仓库克隆导入](http://developer.mxchip.com/handbooks/102#%E4%BB%8E%E4%B8%80%E4%B8%AA%E7%8E%B0%E6%9C%89%E7%9A%84-git-%E4%BB%93%E5%BA%93%E5%85%8B%E9%9A%86%E5%AF%BC%E5%85%A5)确认项目编译/下载正常
 
 
 
