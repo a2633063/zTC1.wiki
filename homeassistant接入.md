@@ -8,23 +8,9 @@ zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 ## home assistant设置
 
-### homeassistant的MQTT自动发现
+### ~~homeassistant的MQTT自动发现~~
 
-zTC1支持ha的MQTT自动发现功能.需要将ha的mqtt自动发现功能打开.
-
-> 注意:受hass的功能限制,自动发现容易导致friendly_name异常(不显示设置的插口自定义名称),所以建议使用手动配置的方法接入hass
-
-需要将ha是配置文件中,mqtt字段下加入配置:
-
-```
-mqtt:
-  ...原版mqtt的配置....
-  discovery: true
-  discovery_prefix: homeassistant  
-```
-
-配置完成后重启ha,之后zTC1连入MQTT服务器后即会自动在ha中加入1个功率,和6个开关.可以自行分组方便使用
-
+homeassistant的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是homeassistant的原因,无法修复,所以请不要使用mqtt自动发现功能接入,后面也会将zTC1的自动发现功能删除
 
 
 ### home assistant手动配置
