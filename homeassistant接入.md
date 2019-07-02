@@ -1,4 +1,4 @@
-zTC1支持接入home assistant(一下简称为ha).
+zTC1支持接入home assistant(以下简称为ha).
 
 ## zTC1设置
 
@@ -10,7 +10,7 @@ zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 ### ~~homeassistant的MQTT自动发现~~
 
-homeassistant的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是homeassistant的原因,无法修复,所以请不要使用mqtt自动发现功能接入,后面也会将zTC1的自动发现功能删除
+ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是ha的原因,无法修复,所以请不要使用mqtt自动发现功能接入,后面也会将zTC1的自动发现功能删除
 
 
 ### home assistant手动配置
