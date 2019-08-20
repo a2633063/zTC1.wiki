@@ -4,6 +4,8 @@ zTC1支持接入home assistant(以下简称为ha).
 
 zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zTC1/wiki/开始使用#MQTT配置)使zTC1接入ha连接的MQTT服务器.即可
 
+注意:必须能够用app通过mqtt进行控制,之后的homeassistant接入才能成功,如果app无法通过mqtt控制,请先完成mqtt的相关配置
+
 
 
 ## home assistant设置
