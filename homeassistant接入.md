@@ -12,90 +12,105 @@ zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 ### ~~homeassistant的MQTT自动发现~~
 
-ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是ha的原因,无法修复,所以请不要使用mqtt自动发现功能接入,后面也会将zTC1的自动发现功能删除
+ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是ha的原因,无法修复,所以请不要使用mqtt自动发现功能接入,1.0.0及以上版本不再支持mqtt自动发现功能
 
 
 ### home assistant手动配置
 
-如果你不想使用ha的MQTT自动发现功能.可以手动添加实体:(以下内容中,`MAC`为设备的mac地址小写,如`123456789abc`)
+以下内容中,请将`MACMAC`替换为你的排插的mac地址,不带冒号,全部小写,如`123456789abc`
+
+(mac地址可以在app设备设置页面中点击mac地址直接复制)
 
 >  注意:如果接入多个zTC1,请保证以下 `name`字段唯一性
 
 ```
 switch:
   - platform: mqtt
-    name: 'tc1_1'
-    state_topic: 'homeassistant/switch/MAC/plug_0/state'
-    command_topic: 'device/ztc1/set'
-    payload_on: '{"mac":"MAC","plug_0":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_0":{"on":0}}'
+    name: 'tc1_1_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
+    command_topic: 'device/ztc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_0":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_0":{"on":0}}'
+    value_template: '{{ value_json.plug_0.on }}'
+    state_on: '1'
+    state_off: '0'    
   - platform: mqtt
-    name: 'tc1_2'
-    state_topic: 'homeassistant/switch/MAC/plug_1/state'
-    command_topic: 'device/ztc1/set'
-    payload_on: '{"mac":"MAC","plug_1":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_1":{"on":0}}'
+    name: 'tc1_2_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
+    command_topic: 'device/ztc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_1":{"on":0}}'
+    value_template: '{{ value_json.plug_1.on }}'
+    state_on: '1'
+    state_off: '0'
   - platform: mqtt
-    name: 'tc1_3'
-    state_topic: 'homeassistant/switch/MAC/plug_2/state'
-    command_topic: 'device/ztc1/set'
-    payload_on: '{"mac":"MAC","plug_2":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_2":{"on":0}}'
+    name: 'tc1_3_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
+    command_topic: 'device/ztc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_2":{"on":0}}'
+    value_template: '{{ value_json.plug_2.on }}'
+    state_on: '1'
+    state_off: '0'
   - platform: mqtt
-    name: 'tc1_4'
-    state_topic: 'homeassistant/switch/MAC/plug_3/state'
-    command_topic: 'device/ztc1/set'
-    payload_on: '{"mac":"MAC","plug_3":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_3":{"on":0}}'
+    name: 'tc1_4_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
+    command_topic: 'device/ztc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_3":{"on":0}}'
+    value_template: '{{ value_json.plug_3.on }}'
+    state_on: '1'
+    state_off: '0'
   - platform: mqtt
-    name: 'tc1_5'
-    state_topic: 'homeassistant/switch/MAC/plug_4/state'
-    command_topic: 'device/ztc1/set'
-    payload_on: '{"mac":"MAC","plug_4":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_4":{"on":0}}'
+    name: 'tc1_5_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
+    command_topic: 'device/ztc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_4":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_4":{"on":0}}'
+    value_template: '{{ value_json.plug_4.on }}'
+    state_on: '1'
+    state_off: '0'
   - platform: mqtt
-    name: 'tc1_6'
-    state_topic: 'homeassistant/switch/MAC/plug_5/state'
-    command_topic: 'device/ztc1/set'
-    payload_on: '{"mac":"MAC","plug_5":{"on":1}}'
-    payload_off: '{"mac":"MAC","plug_5":{"on":0}}'
+    name: 'tc1_6_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
+    command_topic: 'device/ztc1/MACMAC/set'
+    payload_on: '{"mac":"MACMAC","plug_5":{"on":1}}'
+    payload_off: '{"mac":"MACMAC","plug_5":{"on":0}}'
+    value_template: '{{ value_json.plug_5.on }}'
+    state_on: '1'
+    state_off: '0'
 
 sensor:
   - platform: mqtt
-    name: 'tc1_power'
-    state_topic: 'homeassistant/sensor/MAC/power/state'
+    name: 'tc1_power_MACMAC'
+    state_topic: 'device/ztc1/MACMAC/state'
     unit_of_measurement: 'W'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
-
+  - platform: mqtt
+    name: 'tc1_time_MACMAC'
+    state_topic: 'device/ztc1/d0bae463184d/state'
+    unit_of_measurement: '秒'
+    icon: 'mdi:gauge'
+    value_template: '{{ value_json.total_time }}'
+    
 homeassistant:
   customize:
-    switch.tc1_1:
+    switch.tc1_1_MACMAC:
       friendly_name: TC1插槽1
-    switch.tc1_2:
+    switch.tc1_2_MACMAC:
       friendly_name: TC1插槽2
-    switch.tc1_3:
+    switch.tc1_3_MACMAC:
       friendly_name: TC1插槽3
-    switch.tc1_4:
+    switch.tc1_4_MACMAC:
       friendly_name: TC1插槽4
-    switch.tc1_5:
+    switch.tc1_5_MACMAC:
       friendly_name: TC1插槽5
-    switch.tc1_6:
+    switch.tc1_6_MACMAC:
       friendly_name: TC1插槽6
-    sensor.tc1_power:
+    sensor.tc1_power_MACMAC:
       friendly_name: TC1功率
-
-group:
-  tc1:
-    name: TC1插座
-    view: no
-    entities:
-      - sensor.tc1_power
-      - switch.tc1_1
-      - switch.tc1_2
-      - switch.tc1_3
-      - switch.tc1_4
-      - switch.tc1_5
-      - switch.tc1_6
+    sensor.tc1_time_MACMAC:
+      friendly_name: TC1运行时间
 ```
 
