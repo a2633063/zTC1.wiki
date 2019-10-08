@@ -97,9 +97,46 @@ sensor:
   - platform: mqtt
     name: 'tc1_time_MACMAC'
     state_topic: 'device/ztc1/MACMAC/senser'
-    unit_of_measurement: '秒'
+    #unit_of_measurement: '秒'
     icon: 'mdi:gauge'
-    value_template: '{{ value_json.total_time }}'
+    #value_template: '{{ value_json.total_time }}'
+    value_template: >-
+      {% set time = value_json.total_time %}
+      {% set minutes = ((time % 3600) / 60) | int %}
+      {% set hours = ((time % 86400) / 3600) | int %}
+      {% set days = (time / 86400) | int %}
+
+      {%- if time < 60 -%}
+        <1分钟
+      {%- else -%}
+        {%- if days > 0 -%}
+          {%- if days == 1 -%}
+            1天
+          {%- else -%}
+            {{ days }}天
+          {%- endif -%}
+        {%- endif -%}
+        {%- if hours > 0 -%}
+          {%- if days > 0 -%}
+            {{ '' }}
+          {%- endif -%}
+          {%- if hours == 1 -%}
+            1时
+          {%- else -%}
+            {{ hours }}时
+          {%- endif -%}
+        {%- endif -%}
+        {%- if minutes > 0 -%}
+          {%- if days > 0 or hours > 0 -%}
+            {{ '' }}
+          {%- endif -%}
+          {%- if minutes == 1 -%}
+            1分钟
+          {%- else -%}
+            {{ minutes }}分
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
     
 homeassistant:
   customize:
