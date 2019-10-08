@@ -103,36 +103,17 @@ sensor:
       {% set minutes = ((time % 3600) / 60) | int %}
       {% set hours = ((time % 86400) / 3600) | int %}
       {% set days = (time / 86400) | int %}
-
       {%- if time < 60 -%}
         <1分钟
       {%- else -%}
         {%- if days > 0 -%}
-          {%- if days == 1 -%}
-            1天
-          {%- else -%}
             {{ days }}天
-          {%- endif -%}
         {%- endif -%}
         {%- if hours > 0 -%}
-          {%- if days > 0 -%}
-            {{ '' }}
-          {%- endif -%}
-          {%- if hours == 1 -%}
-            1时
-          {%- else -%}
-            {{ hours }}时
-          {%- endif -%}
+            {{ hours }}小时
         {%- endif -%}
         {%- if minutes > 0 -%}
-          {%- if days > 0 or hours > 0 -%}
-            {{ '' }}
-          {%- endif -%}
-          {%- if minutes == 1 -%}
-            1分钟
-          {%- else -%}
-            {{ minutes }}分
-          {%- endif -%}
+            {{ minutes }}分钟
         {%- endif -%}
       {%- endif -%}
     
