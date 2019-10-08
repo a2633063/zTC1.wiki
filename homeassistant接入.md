@@ -12,7 +12,7 @@ zTC1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/z
 
 ### ~~homeassistant的MQTT自动发现~~
 
-ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是ha的原因,无法修复,所以请不要使用mqtt自动发现功能接入,1.0.0及以上版本不再支持mqtt自动发现功能
+ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识别到设备等问题,由于是ha的原因,无法修复,所以请不要使用mqtt自动发现功能接入,1.0.1及以上版本不再支持mqtt自动发现功能
 
 ### home assistant手动配置
 
@@ -20,7 +20,7 @@ ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识
 
 ​	由于hass配置文件的关系,此配置文件会导致hass大量的错误提示,但是不影响控制.介意的不要使用.
 
-​    目前hass控制不完善,如果使用hass建议不升级到v1.0.0以上版本.先刷v0.10.4的版本,等待hass配置文件完善后再ota.
+​    目前hass控制不完善,如果使用hass建议不升级到v1.0.1以上版本.先刷v0.10.4的版本,等待hass配置文件完善后再ota.
 
 
 
@@ -90,13 +90,13 @@ switch:
 sensor:
   - platform: mqtt
     name: 'tc1_power_MACMAC'
-    state_topic: 'device/ztc1/MACMAC/state'
+    state_topic: 'device/ztc1/MACMAC/senser'
     unit_of_measurement: 'W'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
   - platform: mqtt
     name: 'tc1_time_MACMAC'
-    state_topic: 'device/ztc1/d0bae463184d/state'
+    state_topic: 'device/ztc1/MACMAC/senser'
     unit_of_measurement: '秒'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.total_time }}'
