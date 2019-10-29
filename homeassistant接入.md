@@ -31,7 +31,7 @@ ha的mqtt自动发现有很多问题,可能会出现friendlyname丢失,无法识
 ```
 switch:
   - platform: mqtt
-    name: 'tc1_1_MACMAC'
+    name: 'ztc1_1_MACMAC'
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_0":{"on":1}}'
@@ -40,7 +40,7 @@ switch:
     state_on: '1'
     state_off: '0'    
   - platform: mqtt
-    name: 'tc1_2_MACMAC'
+    name: 'ztc1_2_MACMAC'
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
@@ -49,7 +49,7 @@ switch:
     state_on: '1'
     state_off: '0'
   - platform: mqtt
-    name: 'tc1_3_MACMAC'
+    name: 'ztc1_3_MACMAC'
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
@@ -58,7 +58,7 @@ switch:
     state_on: '1'
     state_off: '0'
   - platform: mqtt
-    name: 'tc1_4_MACMAC'
+    name: 'ztc1_4_MACMAC'
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
@@ -67,7 +67,7 @@ switch:
     state_on: '1'
     state_off: '0'
   - platform: mqtt
-    name: 'tc1_5_MACMAC'
+    name: 'ztc1_5_MACMAC'
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_4":{"on":1}}'
@@ -76,7 +76,7 @@ switch:
     state_on: '1'
     state_off: '0'
   - platform: mqtt
-    name: 'tc1_6_MACMAC'
+    name: 'ztc1_6_MACMAC'
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_5":{"on":1}}'
@@ -87,13 +87,13 @@ switch:
 
 sensor:
   - platform: mqtt
-    name: 'tc1_power_MACMAC'
+    name: 'ztc1_power_MACMAC'
     state_topic: 'device/ztc1/MACMAC/sensor'
     unit_of_measurement: 'W'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
   - platform: mqtt
-    name: 'tc1_time_MACMAC'
+    name: 'ztc1_time_MACMAC'
     state_topic: 'device/ztc1/MACMAC/sensor'
     #unit_of_measurement: '秒'
     icon: 'mdi:gauge'
@@ -119,21 +119,21 @@ sensor:
     
 homeassistant:
   customize:
-    switch.tc1_1_MACMAC:
-      friendly_name: TC1插槽1
-    switch.tc1_2_MACMAC:
-      friendly_name: TC1插槽2
-    switch.tc1_3_MACMAC:
-      friendly_name: TC1插槽3
-    switch.tc1_4_MACMAC:
-      friendly_name: TC1插槽4
-    switch.tc1_5_MACMAC:
-      friendly_name: TC1插槽5
-    switch.tc1_6_MACMAC:
-      friendly_name: TC1插槽6
-    sensor.tc1_power_MACMAC:
-      friendly_name: TC1功率
-    sensor.tc1_time_MACMAC:
-      friendly_name: TC1运行时间
+    switch.ztc1_1_MACMAC:
+      friendly_name: zTC1插槽1
+    switch.ztc1_2_MACMAC:
+      friendly_name: zTC1插槽2
+    switch.ztc1_3_MACMAC:
+      friendly_name: zTC1插槽3
+    switch.ztc1_4_MACMAC:
+      friendly_name: zTC1插槽4
+    switch.ztc1_5_MACMAC:
+      friendly_name: zTC1插槽5
+    switch.ztc1_6_MACMAC:
+      friendly_name: zTC1插槽6
+    sensor.ztc1_power_MACMAC:
+      friendly_name: zTC1功率
+    sensor.ztc1_time_MACMAC:
+      friendly_name: zTC1运行时间
 ```
 
