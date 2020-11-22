@@ -33,6 +33,7 @@ packages的使用方式请在hass论坛中搜索学习使用
 switch:
   - platform: mqtt
     name: 'ztc1_1_MACMAC'
+    unique_id: ztc1_1_MACMAC
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_0":{"on":1}}'
@@ -42,6 +43,7 @@ switch:
     state_off: '0'    
   - platform: mqtt
     name: 'ztc1_2_MACMAC'
+    unique_id: ztc1_2_MACMAC
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_1":{"on":1}}'
@@ -51,6 +53,7 @@ switch:
     state_off: '0'
   - platform: mqtt
     name: 'ztc1_3_MACMAC'
+    unique_id: ztc1_3_MACMAC
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_2":{"on":1}}'
@@ -60,6 +63,7 @@ switch:
     state_off: '0'
   - platform: mqtt
     name: 'ztc1_4_MACMAC'
+    unique_id: ztc1_4_MACMAC
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_3":{"on":1}}'
@@ -69,6 +73,7 @@ switch:
     state_off: '0'
   - platform: mqtt
     name: 'ztc1_5_MACMAC'
+    unique_id: ztc1_5_MACMAC
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_4":{"on":1}}'
@@ -78,6 +83,7 @@ switch:
     state_off: '0'
   - platform: mqtt
     name: 'ztc1_6_MACMAC'
+    unique_id: ztc1_6_MACMAC
     state_topic: 'device/ztc1/MACMAC/state'
     command_topic: 'device/ztc1/MACMAC/set'
     payload_on: '{"mac":"MACMAC","plug_5":{"on":1}}'
@@ -89,12 +95,14 @@ switch:
 sensor:
   - platform: mqtt
     name: 'ztc1_power_MACMAC'
+    unique_id: ztc1_power_MACMAC
     state_topic: 'device/ztc1/MACMAC/sensor'
     unit_of_measurement: 'W'
     icon: 'mdi:gauge'
     value_template: '{{ value_json.power }}'
   - platform: mqtt
     name: 'ztc1_time_MACMAC'
+    unique_id: ztc1_time_MACMAC
     state_topic: 'device/ztc1/MACMAC/sensor'
     #unit_of_measurement: '秒'
     icon: 'mdi:gauge'
