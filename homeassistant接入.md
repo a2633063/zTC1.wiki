@@ -31,10 +31,12 @@ packages的使用方式请在hass论坛中搜索学习使用
 
 20230615:更改了配置内容，适配ha 2022.12.0版本
 
+20230814:更改了配置内容，适配ha 2023.8.2版本(吐槽:ha更新改格式!!! 太频繁了!)
+
 ```
 mqtt:
-  switch:
-    - name: 'ztc1_1_MACMAC'
+  - switch: 
+      name: 'ztc1_1_MACMAC'
       unique_id: ztc1_1_MACMAC
       state_topic: 'device/ztc1/MACMAC/state'
       command_topic: 'device/ztc1/MACMAC/set'
@@ -46,7 +48,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-    - name: 'ztc1_2_MACMAC'
+  - switch: 
+      name: 'ztc1_2_MACMAC'
       unique_id: ztc1_2_MACMAC
       state_topic: 'device/ztc1/MACMAC/state'
       command_topic: 'device/ztc1/MACMAC/set'
@@ -58,7 +61,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-    - name: 'ztc1_3_MACMAC'
+  - switch: 
+      name: 'ztc1_3_MACMAC'
       unique_id: ztc1_3_MACMAC
       state_topic: 'device/ztc1/MACMAC/state'
       command_topic: 'device/ztc1/MACMAC/set'
@@ -70,7 +74,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-    - name: 'ztc1_4_MACMAC'
+  - switch: 
+      name: 'ztc1_4_MACMAC'
       unique_id: ztc1_4_MACMAC
       state_topic: 'device/ztc1/MACMAC/state'
       command_topic: 'device/ztc1/MACMAC/set'
@@ -82,7 +87,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-    - name: 'ztc1_5_MACMAC'
+  - switch: 
+      name: 'ztc1_5_MACMAC'
       unique_id: ztc1_5_MACMAC
       state_topic: 'device/ztc1/MACMAC/state'
       command_topic: 'device/ztc1/MACMAC/set'
@@ -94,7 +100,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-    - name: 'ztc1_6_MACMAC'
+  - switch: 
+      name: 'ztc1_6_MACMAC'
       unique_id: ztc1_6_MACMAC
       state_topic: 'device/ztc1/MACMAC/state'
       command_topic: 'device/ztc1/MACMAC/set'
@@ -106,8 +113,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-  sensor:
-    - name: 'ztc1_power_MACMAC'
+  - sensor: 
+      name: 'ztc1_power_MACMAC'
       unique_id: ztc1_power_MACMAC
       state_topic: 'device/ztc1/MACMAC/sensor'
       unit_of_measurement: 'W'
@@ -116,7 +123,8 @@ mqtt:
       availability_topic: "device/ztc1/MACMAC/availability"
       payload_available: 1
       payload_not_available: 0
-    - name: 'ztc1_time_MACMAC'
+  - sensor: 
+      name: 'ztc1_time_MACMAC'
       unique_id: ztc1_time_MACMAC
       state_topic: 'device/ztc1/MACMAC/sensor'
       #unit_of_measurement: '秒'
@@ -143,46 +151,6 @@ mqtt:
               {{ minutes }}分钟
           {%- endif -%}
         {%- endif -%}
-    
-sensor:
-  - platform: mqtt
-    name: 'ztc1_power_MACMAC'
-    unique_id: ztc1_power_MACMAC
-    state_topic: 'device/ztc1/MACMAC/sensor'
-    unit_of_measurement: 'W'
-    icon: 'mdi:gauge'
-    value_template: '{{ value_json.power }}'
-    availability_topic: "device/ztc1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
-  - platform: mqtt
-    name: 'ztc1_time_MACMAC'
-    unique_id: ztc1_time_MACMAC
-    state_topic: 'device/ztc1/MACMAC/sensor'
-    #unit_of_measurement: '秒'
-    icon: 'mdi:gauge'
-    availability_topic: "device/ztc1/MACMAC/availability"
-    payload_available: 1
-    payload_not_available: 0
-    #value_template: '{{ value_json.total_time }}'
-    value_template: >-
-      {% set time = value_json.total_time %}
-      {% set minutes = ((time % 3600) / 60) | int %}
-      {% set hours = ((time % 86400) / 3600) | int %}
-      {% set days = (time / 86400) | int %}
-      {%- if time < 60 -%}
-        <1分钟
-      {%- else -%}
-        {%- if days > 0 -%}
-            {{ days }}天
-        {%- endif -%}
-        {%- if hours > 0 -%}
-            {{ hours }}小时
-        {%- endif -%}
-        {%- if minutes > 0 -%}
-            {{ minutes }}分钟
-        {%- endif -%}
-      {%- endif -%}
     
 homeassistant:
   customize:
